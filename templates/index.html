@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Geoportal Serranía de las Quinchas</title>
+
+  <!-- Fuentes e íconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>Geoportal Serranía de las Quinchas</h1>
+      <p>Información ambiental y socioeconómica para decisiones informadas</p>
+    </div>
+  </header>
+
+  <div id="container">
+    <aside id="sidebar" aria-label="Menú lateral">
+      <div class="brand-mini"><i class="fa-solid fa-seedling"></i> Quinchas</div>
+      <nav class="nav">
+        <a href="#mapa"><i class="fa-solid fa-map"></i> Mapa Interactivo</a>
+        <a href="#dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="#datos"><i class="fa-solid fa-database"></i> Datos</a>
+        <a href="#info"><i class="fa-solid fa-circle-info"></i> Información</a>
+      </nav>
+      <div class="sidebar-tools" style="margin-top: 16px">
+        <button id="themeToggle" class="btn" title="Modo claro/oscuro"><i class="fa-solid fa-moon"></i><span style="font-size:.92rem">Tema</span></button>
+        <a class="btn" href="#mapa" title="Ir al mapa"><i class="fa-solid fa-location-crosshairs"></i></a>
+      </div>
+      <button class="toggle-sidebar" id="toggleSidebar" aria-label="Colapsar menú"><i class="fa-solid fa-chevron-left"></i></button>
+    </aside>
+
+    <main id="content">
+      <section id="mapa">
+        <div class="section-title"><i class="fa-solid fa-map"></i> <span>Mapa Interactivo</span></div>
+        <div class="card" style="position: relative">
+          <div id="map"></div>
+          <div class="map-controls">
+            <button id="locateBtn" class="fab" title="Mi ubicación"><i class="fa-solid fa-location-dot"></i></button>
+            <button id="resetZoom" class="fab" title="Restablecer vista"><i class="fa-solid fa-rotate-left"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard">
+        <div class="section-title">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard Looker Studio</span>
+        </div>
+
+        <div class="card embed-wrap" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+          <iframe
+            title="Dashboard Looker Studio"
+            src="https://lookerstudio.google.com/embed/reporting/6ede8d84-b9ff-4f55-a595-c0208912def2/page/lI2UF"
+            frameborder="0"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+            allowfullscreen
+            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+          </iframe>
+        </div>
+      </section>
+
+
+      <section id="datos">
+        <div class="section-title"><i class="fa-solid fa-database"></i> <span>Datos Disponibles</span></div>
+        <div class="carousel">
+          <div class="icon-card" data-ds="Catastro">
+            <img src="/static/img/catastro.png" alt="Catastro" />
+            <p>Catastro</p>
+          </div>
+          <div class="icon-card" data-ds="Uso del Suelo">
+            <img src="/static/img/uso-suelo.png" alt="Uso del Suelo" />
+            <p>Uso del Suelo</p>
+          </div>
+          <div class="icon-card" data-ds="Clima">
+            <img src="/static/img/clima.png" alt="Clima" />
+            <p>Clima</p>
+          </div>
+          <div class="icon-card" data-ds="Balance de Carbono">
+            <img src="/static/img/carbono.png" alt="Balance de Carbono" />
+            <p>Balance de Carbono</p>
+          </div>
+          <div class="icon-card" data-ds="Más datos próximamente">
+            <img src="/static/img/datos.png" alt="Más datos" />
+            <p>Más datos próximamente</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="info">
+      <div class="section-title">
+        <i class="fa-solid fa-circle-info"></i> <span>Sobre este Geoportal</span>
+      </div>
+
+      <details class="info">
+        <summary><i class="fa-solid fa-book-open"></i> Contexto ecológico y social</summary>
+        <div style="margin-top:10px; display:grid; gap:10px;">
+          <p>
+            La Serranía de las Quinchas es una región montañosa ubicada entre los departamentos de Boyacá y Santander, en la transición entre la región Andina y el Magdalena Medio. Es considerada una de las zonas más biodiversas de Colombia, aunque no cuenta con estatus oficial de parque nacional.
+          </p>
+          <p>
+            Este ecosistema de bosque húmedo tropical alberga una gran variedad de especies endémicas y en peligro de extinción, como el <em>mono araña de cabeza marrón</em> (<em>Ateles hybridus</em>) y el <em>oso de anteojos</em> (<em>Tremarctos ornatus</em>). También se han identificado numerosas especies de aves, reptiles, anfibios y plantas, muchas de ellas aún no descritas científicamente.
+          </p>
+          <p>
+            La Serranía hace parte del corredor biológico Andes–Amazonía, lo que la convierte en un punto clave para la conectividad ecológica. Sin embargo, enfrenta amenazas significativas por la minería ilegal, la deforestación y la expansión agropecuaria.
+          </p>
+          <p>
+            A pesar de no estar bajo figura de protección estatal, existen iniciativas comunitarias de conservación impulsadas por campesinos, organizaciones civiles y fundaciones como ProAves. Estas buscan preservar la biodiversidad mediante reservas privadas, educación ambiental y turismo ecológico.
+          </p>
+          <p>
+            Este geoportal integra capas ambientales y socioeconómicas para apoyar procesos de investigación, ordenamiento territorial y conservación. Aquí encontrarás información sobre la distribución de especies, uso del suelo, calidad del agua y presencia de comunidades locales, con el objetivo de promover decisiones informadas y sostenibles.
+          </p>
+        </div>
+      </details>
+
+      <details class="info">
+        <summary><i class="fa-solid fa-link"></i> Fuentes consultadas</summary>
+        <div style="margin-top:10px; display:grid; gap:10px;">
+          <ul>
+            <li>Fundación ProAves – <a href="https://www.proaves.org" target="_blank" rel="noopener noreferrer">www.proaves.org</a></li>
+            <li>Instituto de Investigación de Recursos Biológicos Alexander von Humboldt</li>
+            <li>Parques Nacionales Naturales de Colombia (PNN) – Documentos de áreas prioritarias</li>
+            <li>WWF Colombia – Información sobre corredores biológicos</li>
+            <li>Estudios académicos de la Universidad Nacional de Colombia y Universidad de los Andes</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    </main>
+  </div>
+
+  <!-- Modal genérico para datasets -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="margin:0; font-family:'Poppins',sans-serif"></h3>
+        <span class="chip">Dataset</span>
+      </div>
+      <div id="modalBody" style="color:var(--muted); line-height:1.65">
+        <!-- Contenido dinámico -->
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px">
+        <button class="btn" id="openLayerBtn"><i class="fa-solid fa-layer-group"></i> Cargar en mapa</button>
+        <button class="btn" id="closeModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================
+    // Tema claro/oscuro
+    // =====================
+    const themeToggle = document.getElementById('themeToggle');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('theme');
+    if (!savedTheme && prefersDark) document.documentElement.setAttribute('data-theme', 'dark');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      themeToggle.innerHTML = next === 'dark' ? '<i class="fa-solid fa-sun"></i><span> Tema</span>' : '<i class="fa-solid fa-moon"></i><span> Tema</span>';
+    });
+
+    // =====================
+    // Sidebar colapsable (en móviles abre/cierra)
+    // =====================
+    const sidebar = document.getElementById('sidebar');
+    const toggleSidebarBtn = document.getElementById('toggleSidebar');
+    const mqMobile = window.matchMedia('(max-width: 980px)');
+    const adjustSidebar = () => {
+      if (mqMobile.matches) {
+        toggleSidebarBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        sidebar.classList.remove('open');
+      } else {
+        toggleSidebarBtn.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+        sidebar.classList.add('open');
+      }
+    };
+    adjustSidebar();
+    mqMobile.addEventListener('change', adjustSidebar);
+
+    toggleSidebarBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    // =====================
+    // Leaflet Mapa
+    // =====================
+    const startView = { center: [5.65, -74.65], zoom: 10 };
+    const map = L.map('map', { zoomControl: true }).setView(startView.center, startView.zoom);
+
+    const baseOSM = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const baseToner = L.tileLayer('https://stamen-tiles.a.ssl.fastly.net/toner/{z}/{x}/{y}.png', {
+      attribution: 'Map tiles by Stamen Design'
+    });
+
+    const baseEsri = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri'
+    });
+
+    const baseMaps = {
+      'OSM': baseOSM,
+      'Toner': baseToner,
+      'Esri Topo': baseEsri,
+    };
+
+    // Capa RUNAP (ejemplo)
+    const runapStyle = {
+      color: '#2ecc71', weight: 2, opacity: 0.9, fillOpacity: 0.08
+    };
+    let runapLayer = null;
+
+    fetch('/static/data/runap.geojson')
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(data => {
+        runapLayer = L.geoJSON(data, {
+          style: runapStyle,
+          onEachFeature: (feat, layer) => {
+            const n = (feat.properties && (feat.properties.NOMBRE || feat.properties.name)) || 'Área protegida';
+            layer.bindPopup(`<strong>${n}</strong>`);
+            layer.on({
+              mouseover: (e) => e.target.setStyle({ weight: 3, fillOpacity: .14 }),
+              mouseout:  (e) => e.target.setStyle(runapStyle)
+            });
+          }
+        }).addTo(map);
+        layerControl.addOverlay(runapLayer, 'RUNAP');
+      })
+      .catch(() => console.warn('No se pudo cargar /static/data/runap.geojson'));
+
+    const overlays = {};
+    const layerControl = L.control.layers(baseMaps, overlays, { collapsed: true }).addTo(map);
+
+    // Controles: geolocalizar y reset
+    document.getElementById('locateBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) return alert('Geolocalización no soportada');
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const { latitude, longitude } = pos.coords;
+        const you = L.circleMarker([latitude, longitude], { radius: 6, color: '#2ecc71' }).addTo(map);
+        you.bindPopup('Tu ubicación').openPopup();
+        map.setView([latitude, longitude], 13);
+        setTimeout(() => map.removeLayer(you), 8000);
+      }, () => alert('No se pudo obtener tu ubicación'));
+    });
+    document.getElementById('resetZoom').addEventListener('click', () => {
+      map.setView(startView.center, startView.zoom);
+    });
+
+    // =====================
+    // Modal de datasets (demostración)
+    // =====================
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+    const openLayerBtn = document.getElementById('openLayerBtn');
+    let currentDS = null;
+
+    document.querySelectorAll('.icon-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const ds = card.dataset.ds;
+        currentDS = ds;
+        modalTitle.textContent = ds;
+        modalBody.innerHTML = `
+          <p>Descripción breve del conjunto <strong>${ds}</strong>. Aquí puedes enlazar a metadatos, descarga o vista previa.</p>
+          <ul>
+            <li>Formato: GeoJSON / Shapefile / CSV</li>
+            <li>Fuente: Autoridad ambiental / proyecto</li>
+            <li>Última actualización: <em>por definir</em></li>
+          </ul>
+        `;
+        modalBackdrop.style.display = 'grid';
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    closeModal.addEventListener('click', () => {
+      modalBackdrop.style.display = 'none';
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    });
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal.click();
+    });
+
+    openLayerBtn.addEventListener('click', () => {
+      // Ejemplo: según dataset, podrías cargar una capa específica
+      if (currentDS === 'Uso del Suelo') {
+        alert('Aquí cargarías la capa de Uso del Suelo');
+      } else if (currentDS === 'Catastro') {
+        alert('Aquí cargarías la capa Catastral');
+      } else {
+        alert('Próximamente');
+      }
+    });
+  </script>
+</body>
+</html>

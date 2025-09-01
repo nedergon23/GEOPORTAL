@@ -1,0 +1,345 @@
+
+/* =====================
+    Variables (modo claro/oscuro)
+    ===================== */
+:root {
+  --bg: #f5f7f6;
+  --card: #ffffff;
+  --text: #1b1f24;
+  --muted: #5d6b6f;
+  --brand-1: #1a3c34; /* verde bosque */
+  --brand-2: #2ecc71; /* verde acento */
+  --border: #dce3e0;
+  --shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --card: #121821;
+  --text: #f1f5f9;
+  --muted: #9baec5;
+  --brand-1: #58a28d;
+  --brand-2: #2ecc71;
+  --border: #223041;
+  --shadow: 0 10px 28px rgba(0,0,0,.35);
+}
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+a { color: inherit; text-decoration: none; }
+
+/* Header */
+header {
+  position: relative;
+  background: url('/static/img/portada.jpg') center/cover no-repeat;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+header::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.35));
+  backdrop-filter: blur(2px);
+}
+.hero {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 16px 24px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 2.2vw + 1rem, 2.4rem);
+  letter-spacing: .2px;
+}
+.hero p { margin: 0; opacity: .9; font-size: .98rem; }
+
+/* Layout principal */
+#container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 260px);
+}
+/* Sidebar */
+#sidebar {
+  position: relative;
+  background: linear-gradient(165deg, var(--brand-1), #0f2621);
+  color: #fff;
+  padding: 18px;
+  display: flex; flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+.brand-mini {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; letter-spacing: .3px;
+  margin-bottom: 14px;
+}
+.brand-mini i { font-size: 1.1rem; }
+
+.nav {
+  margin-top: 10px;
+  display: grid; gap: 8px;
+}
+.nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: #ecfdf5;
+  transition: transform .16s ease, background .2s ease;
+  border: 1px solid rgba(255,255,255,.07);
+}
+.nav a:hover { transform: translateX(3px); background: rgba(255,255,255,.07); }
+
+.sidebar-tools {
+  margin-top: auto;
+  display: flex; gap: 10px;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+  padding: 10px 12px; border-radius: 12px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.12); color: #fff;
+  background: rgba(255,255,255,.06);
+  transition: background .2s ease, transform .1s ease;
+}
+.btn:hover { background: rgba(255,255,255,.12); }
+
+/* Botón colapsar */
+.toggle-sidebar {
+  position: absolute; top: 14px; right: -14px;
+  width: 28px; height: 28px; border-radius: 8px;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Contenido */
+#content { padding: 18px 18px 28px; }
+section { margin-bottom: 26px; }
+
+.section-title {
+  display: flex; align-items: center; gap: 10px;
+  margin: 6px 0 12px; font-weight: 700; font-size: 1.1rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: var(--shadow);
+  padding: 14px; overflow: hidden;
+}
+
+/* Mapa */
+#map { height: 68vh; border-radius: 14px; }
+.leaflet-control-container .leaflet-top.leaflet-left {
+  margin-top: 70px; /* separa de la esquina */
+}
+.map-controls {
+  position: absolute; z-index: 500; right: 18px; top: 18px;
+  display: grid; gap: 10px;
+}
+.fab {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Dashboard */
+.embed-wrap { position: relative; border-radius: 14px; overflow: hidden; }
+.embed-wrap iframe { width: 100%; height: 520px; border: 0; display: block; background: #0b0f14; }
+
+/* Carrusel de datos */
+.carousel { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 6px; }
+.icon-card {
+  flex: 0 0 auto; width: 180px; height: 170px; padding: 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: var(--shadow);
+  display: grid; place-items: center; text-align: center; gap: 8px;
+  transition: transform .18s ease;
+  cursor: pointer;
+}
+.icon-card:hover { transform: translateY(-4px); }
+.icon-card img { width: 62px; height: 62px; object-fit: contain; }
+.icon-card p { margin: 0; font-weight: 700; }
+
+/* Acordeón info */
+details.info {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px; box-shadow: var(--shadow);
+}
+details.info > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; font-weight: 700;
+}
+details.info[open] { outline: 2px solid rgba(46,204,113,.35); }
+details.info p { color: var(--muted); line-height: 1.65; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.55);
+  display: none; place-items: center; z-index: 1000;
+}
+.modal {
+  width: min(680px, 92vw); background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow);
+  padding: 18px;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.chip { font-size: .75rem; background: rgba(46,204,113,.15); color: var(--text); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); }
+
+/* Responsivo */
+@media (max-width: 980px) {
+  #container { grid-template-columns: 1fr; }
+  #sidebar { position: fixed; inset: 0 35% 0 0; z-index: 900; transform: translateX(-100%); transition: transform .25s; }
+  #sidebar.open { transform: translateX(0); }
+  .toggle-sidebar { right: 14px; top: -14px; }
+  #content { padding-top: 58px; }
+  .hero { margin: 0 12px; }
+}
+
+/* Responsive para 480px o menos */
+@media (max-width: 480px) {
+  /* Ajustar layout a una sola columna */
+  #container {
+    display: block;
+    padding: 0;
+  }
+
+  /* Sidebar móvil ocupa toda la pantalla al abrirse */
+  #sidebar {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  #sidebar.open {
+    transform: translateX(0);
+  }
+
+  .toggle-sidebar {
+    top: 14px;
+    right: 14px;
+  }
+
+  /* Contenido principal */
+  #content {
+    padding: 16px 14px 24px;
+  }
+
+  /* Hero responsive */
+  .hero {
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin: 0 10px;
+  }
+
+  .hero h1 {
+    font-size: 1.4rem;
+  }
+
+  .hero p {
+    font-size: 0.92rem;
+  }
+
+  /* Carrusel más compacto */
+  .carousel {
+    gap: 12px;
+  }
+
+  .icon-card {
+    width: 150px;
+    height: 150px;
+    padding: 12px;
+  }
+
+  .icon-card img {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* Mapa más pequeño */
+  #map {
+    height: 50vh;
+    border-radius: 10px;
+  }
+
+  .map-controls {
+    right: 12px;
+    top: 12px;
+  }
+
+  .fab {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  /* Modal adaptado */
+  .modal {
+    width: 92vw;
+    padding: 14px;
+  }
+
+  .modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  /* Ajuste de tarjetas */
+  .card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  /* Acordeón */
+  details.info {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  details.info > summary {
+    font-size: 0.98rem;
+  }
+
+  /* Títulos de sección */
+  .section-title {
+    font-size: 1rem;
+  }
+
+  /* Tipografía general */
+  body {
+    font-size: 0.95rem;
+  }
+
+  /* Botones */
+  .btn {
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  .chip {
+    font-size: 0.7rem;
+    padding: 5px 8px;
+  }
+}
